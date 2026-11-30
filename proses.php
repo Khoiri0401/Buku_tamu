@@ -30,6 +30,7 @@ $pesan = trim($pesan);
 <html lang="id">
 <head><meta charset="UTF-8"><title>Respons</title></head>
 <body>
+
   <p>Nama: <?= htmlspecialchars($nama,
       ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
   <p>Email: <?= htmlspecialchars($email,
@@ -37,5 +38,6 @@ $pesan = trim($pesan);
   <p>Pesan: <?= nl2br(htmlspecialchars($pesan,
       ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8")) ?></p>
   <a href="index.php">Kembali ke form</a>
+  
 </body>
 </html>
