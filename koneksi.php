@@ -1,6 +1,7 @@
 <?php
-$koneksi = mysqli_connect("localhost", "root", "", "bukutamu");
+$koneksi = mysqli_connect("localhost", "root", "", "buku_tamu");
+
 if (!$koneksi) {
-    die("Koneksi database gagal: " . mysqli_connect_error());
+    die("Koneksi gagal: " . mysqli_connect_error());
 }
 ?>

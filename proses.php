@@ -1,43 +1,31 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    http_response_code(405);
-    exit("Gunakan form untuk mengirim data.");
-}
-$nama = $_POST["nama"] ?? "";
-if (!is_string($nama)) {
-    http_response_code(400);
-    exit("Nama harus berupa teks.");
-}
 
-$email = $_POST["email"] ?? "";
-if (!is_string($email)) {
-    http_response_code(400);
-    exit("Email harus berupa teks.");
-}
+include "koneksi.php";
 
-$pesan = $_POST["pesan"] ?? "";
-if (!is_string($pesan)) {
-    http_response_code(400);
-    exit("Pesan harus berupa teks.");
-}
+$nama_a = $_POST["nama"] ?? "";
+$email_a = $_POST["email"] ?? "";
+$pesan_a = $_POST["pesan"] ?? "";
 
-$nama = trim($nama);
-$email = trim($email);
-$pesan = trim($pesan);
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $nama_b = trim($nama_a);
+    $email_b = trim($email_a);
+    $pesan_b = trim($pesan_a);
+
+    $query = mysqli_prepare($koneksi,
+        "INSERT INTO tamu (nama, email, pesan)
+         VALUES (?, ?, ?)"
+    );
+
+    mysqli_stmt_bind_param($query, "sss",
+        $nama_b, $email_b, $pesan_b
+    );
+
+    if (mysqli_stmt_execute($query)) {
+        header("Location: tambah_data.php");
+        exit;
+    } else {
+        echo "Data gagal disimpan!";
+    }
+}
 ?>
-
-<!doctype html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>Respons</title></head>
-<body>
-
-  <p>Nama: <?= htmlspecialchars($nama,
-      ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
-  <p>Email: <?= htmlspecialchars($email,
-      ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
-  <p>Pesan: <?= nl2br(htmlspecialchars($pesan,
-      ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8")) ?></p>
-  <a href="index.php">Kembali ke form</a>
-  
-</body>
-</html>
